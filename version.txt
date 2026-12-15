@@ -1,4 +1,4 @@
-v0.4 (Harare) — 24 October 2026 — Classical cosmological observable equivalence corollary and synchronized Hubble-constant and standard-siren synthesis
+v0.5 (Harare) — 15 December 2026 — Standalone Mount Wilson chronometric principle formulation and multi-messenger synthesis
 
-- Added the phase-space corollary and comparative table to the Mount Wilson Equivalence Theorem, contrasting tired light, standard expansion, and matter-metric clock transport across time dilation, distance duality, Tolman surface brightness, and CMB blackbody preservation
-- Synchronized the eternal-branch Hubble-constant and standard-siren comparisons with the updated companion distance-ladder and gravitational-wave analyses
+- Formulated the Mount Wilson Equivalence Theorem and eternal-branch synthesis strictly as a standalone two-metric chronometric principle without external effective-field-theory or aether-foliation scaffolding
+- Synchronized standard-siren distance-ratio, baryon-only acoustic-horizon, and local Cepheid calibration comparisons across the updated cosmological corpus

@@ -303,7 +303,8 @@ class HTMLToMarkdownConverter {
             const markdown = this.buildMarkdownDocument(metadata, markdownContent);
             
             // Write to file
-            const outputPath = path.join(__dirname, '..', 'F30-TEP-HUB-v0.4-Harare.md');
+            const vJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'VERSION.json'), 'utf8'));
+        const outputPath = path.join(__dirname, '..', `F30-TEP-HUB-v${vJson.version}-Harare.md`);
             fs.writeFileSync(outputPath, markdown, 'utf8');
 
             // Keep the shared collection archive (../manuscripts/) in sync

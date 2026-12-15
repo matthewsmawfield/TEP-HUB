@@ -1,11 +1,11 @@
 <h2>Appendix A: Canonical TEP Metric and Cosmological Ansatz</h2>
 <p>
-    The rigorous foundation of the Temporal Equivalence Principle <sup class="cite">24</sup> relies on the distinction between the gravitational metric ($g_{\mu\nu}$) and the causal matter metric ($\tilde g_{\mu\nu}$). In the canonical preferred-foliation decomposition (Paper 0 v0.18, §2.2, Step 80) along the unit cosmic temporal flow $U_\mu \equiv -\nabla_\mu\bar\phi/\sqrt{2\bar X}$ ($g^{\mu\nu}U_\mu U_\nu = -1$) and orthogonal spatial projector $\Pi_{\mu\nu} = g_{\mu\nu} + U_\mu U_\nu$, the causal matter metric is defined as:
+    The rigorous foundation of the Temporal Equivalence Principle <sup class="cite">24</sup> relies on the distinction between the gravitational metric ($g_{\mu\nu}$) and the causal matter metric ($\tilde g_{\mu\nu}$). In the canonical reciprocal temporal-foliation decomposition (Paper 0 v0.19, §2.2, Appendix A5, Step 86) along the native non-propagating slice-synchrony flow $U_\mu \equiv -\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$ ($g^{\mu\nu}U_\mu U_\nu = -1$) and orthogonal spatial projector $\Pi_{\mu\nu} = g_{\mu\nu} + U_\mu U_\nu$, the causal matter metric is defined as:
 </p>
 <div class="equation">
     \begin{equation}
     \begin{aligned}
-    \tilde g_{\mu\nu} &= -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))\,U_\mu U_\nu + A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\,\Pi_{\mu\nu} \\
+    \tilde g_{\mu\nu} &= -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))\,U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))\,A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\,\Pi_{\mu\nu} \\
     &\quad + B(\phi)\bigl(\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi - 2(U\cdot\nabla\phi)U_{(\mu}\Pi_{\nu)}{}^\alpha\nabla_\alpha\phi\bigr) ,
     \end{aligned}
     \end{equation}
@@ -19,12 +19,12 @@
     \end{equation}
 </div>
 <p>
-    where the operative screening realization replaces the canonical scalar term by the selected two-branch kinetic sector $P(X,\phi)=-V(\phi)+\frac{2k}{3\Lambda_X^2}X|X|^{1/2}+X|X|/\Lambda_X^4$ ($k\simeq16.03$ derived from $a_0$, carrying no canonical linear-$X$ low-gradient term) and embeds the preferred-foliation geometry in the spatially covariant ADM/khronon action of Paper 0 (§2.2, Step 80). The redshift identity below depends on the stated metric and homogeneous geometry, not on replacing that nonlinear action by the canonical scalar comparison benchmark. The matter action $S_m$ couples universally to $\tilde g_{\mu\nu}$, ensuring that the proper-time calibration of all physical clocks and the trajectories of all Standard Model fields are governed by the local value and gradient of $\phi$. The vector $\nabla_\mu\phi$ is strictly timelike on the cosmological branch to ensure Lorentzian signature and the invertibility of the effective metric. On the canonical preferred-foliation metric, $u_{\rm grav} = 0$ and $\Pi_\mu^\alpha\nabla_\alpha\phi = 0$ on the homogeneous branch, so Lorentzian invertibility requires only $A_{\rm sp} > 0$ (while on the unprojected isotropic-disformal comparison branch, $A^2 - B\dot\phi^2 > 0$ is additionally required). The static cosmological ansatz fixes the spatial components of the background gravitational metric ($g_{ij}$) to a time-independent scale ($a = 1$).
+    where the operative screening realization replaces the canonical scalar term by the drift-anchored two-branch chronometric functional $\mathcal L_{\rm time}=\Lambda_T^4[\Phi(\xi_{\rm drift})+\mathcal P(\xi_{\rm grav})]-V(\phi)$ ($\mathcal P'(\xi_{\rm grav})=k\sqrt{\xi_{\rm grav}}+2\xi_{\rm grav}$, $k\simeq16.03$ derived from $g_t=cH_0/2$ and $a_0$ at $\Lambda_T^4=M_{\rm Pl}^2 H_{\rm drift}^2/c^2$, carrying no canonical linear-$X$ low-gradient term on $u_{\rm grav}$) within the unified variational action of Paper 0 (§2.2, Step 86). The redshift identity below depends on the stated metric and homogeneous geometry, not on replacing that nonlinear action by the canonical scalar comparison benchmark. The matter action $S_m$ couples universally to $\tilde g_{\mu\nu}$, ensuring that the proper-time calibration of all physical clocks and the trajectories of all Standard Model fields are governed by the local value and gradient of $\phi$. The vector $\nabla_\mu\phi$ is strictly timelike on the cosmological branch to ensure Lorentzian signature and the invertibility of the effective metric. On the canonical temporal-foliation metric, $u_{\rm grav} = 0$ and $\Pi_\mu^\alpha\nabla_\alpha\phi = 0$ on the homogeneous branch, so Lorentzian invertibility requires only $A_{\rm sp} > 0$ (while on the unprojected isotropic-disformal comparison branch, $A^2 - B\dot\phi^2 > 0$ is additionally required). The static cosmological ansatz fixes the spatial components of the background gravitational metric ($g_{ij}$) to a time-independent scale ($a = 1$).
 </p>
 
 <h2>Appendix B: Derivation of Cosmological Redshift</h2>
 <p>
-    The full derivation is presented in Section 4. The key steps are summarized here for reference. On the homogeneous, static branch with $\phi = \phi(t)$, $A(t) \equiv A_{\rm sp}(t)$, and effective lapse $N(t) = 1$ on the canonical preferred-foliation branch (or $N^2(t) = A^2(\phi) - B(\phi)\,\dot\phi^2 > 0$ on the unprojected isotropic-disformal branch), spatial homogeneity supplies the Killing fields of the maximally symmetric spatial slice, so the covariant spatial wavevector $q_i = A_{\rm sp}^2\,h_{ij}\,k^j$ is conserved along the photon trajectory. The null condition gives $N^2(k^0)^2 = q^2/A_{\rm sp}^2$, and the measured photon frequency is:
+    The full derivation is presented in Section 4. The key steps are summarized here for reference. On the homogeneous, static branch with $\phi = \phi(t)$, $A(t) \equiv A_{\rm sp}(t)$, and effective lapse $N(t) = 1$ on the canonical temporal-foliation branch (or $N^2(t) = A^2(\phi) - B(\phi)\,\dot\phi^2 > 0$ on the unprojected isotropic-disformal branch), spatial homogeneity supplies the Killing fields of the maximally symmetric spatial slice, so the covariant spatial wavevector $q_i = A_{\rm sp}^2\,h_{ij}\,k^j$ is conserved along the photon trajectory. The null condition gives $N^2(k^0)^2 = q^2/A_{\rm sp}^2$, and the measured photon frequency is:
 </p>
 <div class="equation">
     \begin{equation}
@@ -40,7 +40,7 @@
     \end{equation}
 </div>
 <p>
-    This endpoint ratio is path-independent on the homogeneous background, representing a conformal temporal redshift rather than a kinematic stretching of space. The disformal term $B(\phi)$ enters through $N$ but cancels from the homogeneous endpoint ratio. True synchronization holonomy, which requires a non-integrable clock-transport connection, arises in inhomogeneous disformal configurations where the connection constructed from $\phi$ and its gradients becomes non-exact. The specialized corpus studies address these inhomogeneous regimes: TEP-GL <sup class="cite">25</sup> derives the temporal shear factor $\Gamma_t$ and its application to rotation curves and lensing, while TEP-BH <sup class="cite">32</sup> develops the horizon-free temporal-well branch under extreme temporal gradients.
+    This endpoint ratio is path-independent on the homogeneous background, representing a conformal temporal redshift — the recalibration of matter clocks and rulers relative to the static gravitational background — rather than a kinematic stretching of space. The disformal term $B(\phi)$ enters through $N$ but cancels from the homogeneous endpoint ratio. True synchronization holonomy, which requires a non-integrable clock-transport connection, arises in inhomogeneous disformal configurations where the connection constructed from $\phi$ and its gradients becomes non-exact. The specialized corpus studies address these inhomogeneous regimes: TEP-GL <sup class="cite">25</sup> derives the temporal shear factor $\Gamma_t$ and its application to rotation curves and lensing, while TEP-BH <sup class="cite">32</sup> develops the horizon-free temporal-well branch under extreme temporal gradients.
 </p>
 
 <h2>Appendix C: The Matter-Frame Static-Space Distinction</h2>
@@ -48,16 +48,16 @@
     A critical question must be answered directly: if $\tilde g_{ij} = A^2(\phi)g_{ij}$ and $A$ changes cosmologically, the matter-frame spatial metric exhibits a time-dependent scale. How does TEP differ from FLRW expansion written in a different conformal frame?
 </p>
 <p>
-    The answer rests on a precise operational definition. In TEP, "space is static" means that the gravitational metric $g_{ij}$, which governs the propagation of gravitational radiation and defines the bare spatial geometry, is time-independent. The factor $A^2$ changes the calibration of matter rods relative to the static gravitational geometry; it does not introduce an independently dynamical spatial scale factor. The distinction from FLRW is not that matter rods see no expansion; it is that the expansion they see is a derived consequence of temporal field evolution, not a fundamental degree of freedom of the gravitational sector.
+    The answer rests on a precise operational definition. In TEP, "space is static" means that the spatial gravitational metric $\gamma_{ij}(\mathbf x)$, whose transverse-traceless perturbations carry a constant WKB amplitude measure free of FLRW Hubble friction while sharing the scalar-dressed causal cone $\Box_{\rm TEP}$ with light at $B=0$, is time-independent. The factor $A^2$ changes the calibration of matter rods relative to the static gravitational geometry; it does not introduce an independently dynamical spatial scale factor. The distinction from FLRW is not that matter rods see no expansion; it is that the expansion they see is a derived consequence of temporal field evolution, not a fundamental degree of freedom of the gravitational sector.
 </p>
 <p>
-    The decisive question is not which metric is described as static, but whether TEP predicts a dimensionless inter-sector observable unavailable in minimally coupled single-metric FLRW. A standard siren compares tensor generation and propagation in $g_{\mu\nu}$ with source redshift and detector calibration in $\tilde g_{\mu\nu}$. Once generation, propagation and matter-frame detection are treated consistently, TEP predicts a gravitational-to-electromagnetic distance relation that can test the separation of the two sectors. Additional distinctions arise in the angular-diameter distance at high redshift, the distance-duality relation, and the growth-rate of structure, each of which acquires corrections from the temporal field that are absent in standard FLRW. The full derivations of these discriminating tests are provided in TEP-C0 <sup class="cite">29</sup> for the background cosmology and TEP-HC <sup class="cite">27</sup> for the growth and perturbation analysis.
+    The decisive question is not which metric is described as static, but whether TEP predicts a dimensionless inter-sector observable unavailable in minimally coupled single-metric FLRW. A standard siren compares Hubble-friction-free tensor amplitude transport on the static spatial geometry $\gamma_{ij}$ (propagating on the shared cone $\Box_{\rm TEP}$) with source redshift and detector calibration in $\tilde g_{\mu\nu}$. Once generation, propagation and matter-frame detection are treated consistently, TEP predicts a gravitational-to-electromagnetic distance relation that can test the separation of the two sectors. On the physical inhomogeneous landscape, where the matter metric is not of FLRW form, further distinctions arise: angular-diameter and luminosity distances acquire corrections beyond the choice of the $A(\tau)$ history, and the growth-rate of structure departs from the single-metric prediction. Within the electromagnetic sector alone, by contrast, Etherington reciprocity $d_L = (1+z)^2 d_A$, source time dilation, the Tolman $(1+z)^4$ law, and Planck transport remain exact identities of $\tilde g_{\mu\nu}$; their observational confirmation is a TEP consistency requirement, not a discriminator. The full derivations of the discriminating tests are provided in TEP-C0 <sup class="cite">29</sup> for the background cosmology and TEP-HC <sup class="cite">27</sup> for the growth and perturbation analysis.
 </p>
 <p>
     The existing conformal-frame literature, including the disformal invariance analyses of Chiba, Chibana, and Yamaguchi <sup class="cite">22</sup> and the Minkowski-frame cosmology treatment of Lombriser <sup class="cite">23</sup>, addresses the question of when a scalar-tensor theory can be reduced to FLRW by a field redefinition. Chiba et al. show that redshift remains invariant under a consistently performed disformal transformation, while Lombriser explicitly demonstrates that cosmology can be represented in a Minkowski frame without changing physical observations. The TEP framework is distinguished from those cases by its universal matter coupling to $\tilde g_{\mu\nu}$ combined with a static gravitational sector, which prevents a single conformal transformation from simultaneously mapping both sectors to minimally coupled FLRW. The multi-messenger test identified in Section 4.1 provides the physical observable that breaks the frame equivalence.
 </p>
 <p>
-    The obstruction is mathematical, not merely interpretive. Define $g'_{\mu\nu}=\Omega^2(\phi)\,g_{\mu\nu}$. The matter metric then becomes $\tilde g_{\mu\nu}=(A^2/\Omega^2)\,g'_{\mu\nu}+B\,\nabla_\mu\phi\,\nabla_\nu\phi$. Choosing Ω = A removes the conformal prefactor from the matter metric, although the disformal term remains; but it also gives $g'_{\mu\nu}=A^2\,g_{\mu\nu}$, making the gravitational metric explicitly time-dependent. Choosing a constant Ω preserves the static gravitational metric but leaves the matter sector A(φ)-dependent. Unless A is constant, no single conformal frame both preserves the static gravitational geometry and removes the temporal calibration from matter. This frame trade-off is why the multi-messenger siren deviation $\Delta_{\rm siren}$ cannot be dismissed as a relabelling of one minimally coupled metric.
+    The obstruction is mathematical, not merely interpretive. Define $g'_{\mu\nu}=\Omega^2(\phi)\,g_{\mu\nu}$. The matter metric then becomes $\tilde g_{\mu\nu}=(A^2/\Omega^2)\,g'_{\mu\nu}+B\,\nabla_\mu\phi\,\nabla_\nu\phi$. Choosing $\Omega = A$ removes the conformal prefactor from the matter metric, although the disformal term remains; but it also gives $g'_{\mu\nu}=A^2\,g_{\mu\nu}$, making the gravitational metric explicitly time-dependent. Choosing a constant $\Omega$ preserves the static gravitational metric but leaves the matter sector $A(\phi)$-dependent. Unless $A$ is constant, no single conformal frame both preserves the static gravitational geometry and removes the temporal calibration from matter. This frame trade-off is why the multi-messenger siren deviation $\Delta_{\rm siren}$ cannot be dismissed as a relabelling of one minimally coupled metric.
 </p>
 
 <h2>Appendix D: Corpus Evidence Routing</h2>
@@ -97,6 +97,12 @@
         <td>Rapid, anomalous baryonic accretion</td>
         <td>Removed FLRW age ceiling; finite local assembly</td>
         <td>TEP-TH <sup class="cite">30</sup> / TEP-JWST <sup class="cite">35</sup></td>
+    </tr>
+    <tr>
+        <td>Bi-metric Gravitational-Wave Propagation &amp; BBH Masses</td>
+        <td>Single-metric FLRW expansion</td>
+        <td>Inter-sector standard-siren ratio $\Xi(z)=1/(1+z)$; bi-metric mass scaling</td>
+        <td>TEP-LVK <sup class="cite">[74]</sup></td>
     </tr>
     <tr>
         <td>Galactic Rotation Curves &amp; Lensing</td>
@@ -149,7 +155,7 @@
     <tr>
         <td>Pulsar scintillation</td>
         <td>Interstellar scattering</td>
-        <td>Synchronization holonomy candidate</td>
+        <td>Single-sightline phase-closure detection after artifact exclusion; transfer calibration and independent replication open</td>
         <td>TEP-J0437 <sup class="cite">47</sup></td>
     </tr>
     <tr>
