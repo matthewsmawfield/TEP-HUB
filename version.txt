@@ -1,4 +1,4 @@
-v0.5 (Harare) — 15 December 2026 — Standalone Mount Wilson chronometric principle formulation and multi-messenger synthesis
+v0.6 (Harare) — 27 December 2026 — Cross-corpus empirical ledger alignment and equation formatting
 
-- Formulated the Mount Wilson Equivalence Theorem and eternal-branch synthesis strictly as a standalone two-metric chronometric principle without external effective-field-theory or aether-foliation scaffolding
-- Synchronized standard-siren distance-ratio, baryon-only acoustic-horizon, and local Cepheid calibration comparisons across the updated cosmological corpus
+- Updated companion observational summaries across the synthesis to reflect cumulative GWTC-1-6.0 gravitational-wave catalog selection bounds (Paper 22), the multi-block clock-corrected H_0 intercept of 68.69 +/- 1.45 km/s/Mpc (Paper 11), KiDS-1000 weak-lensing closure (chi^2/N = 0.861), and artifact-separated pulsar timing (Paper 16).
+- Standardized companion citations, equation boxing, and sequential numbering across the manuscript.

@@ -3,6 +3,54 @@
 const fs = require('fs');
 const path = require('path');
 
+function decodeEntities(text) {
+        const named = {
+            amp: '&', lt: '<', gt: '>', quot: '"', apos: "'",
+            nbsp: ' ', thinsp: ' ', ensp: ' ', emsp: ' ',
+            mdash: '—', ndash: '–', minus: '−',
+            lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+            sbquo: '‚', bdquo: '„', hellip: '…', sect: '§', deg: '°',
+            bull: '•', middot: '·', dagger: '†', Dagger: '‡', permil: '‰',
+            plusmn: '±', times: '×', divide: '÷',
+            ne: '≠', le: '≤', ge: '≥', sim: '∼', approx: '≈', asymp: '≈', equiv: '≡',
+            prop: '∝', varpi: 'ϖ', gg: '≫', ll: '≪', gsim: '≳', lsim: '≲',
+            infin: '∞', radic: '√', sup1: '¹', sup2: '²', sup3: '³',
+            prime: '′', Prime: '″', sum: '∑', prod: '∏', part: '∂', nabla: '∇',
+            int: '∫', forall: '∀', exist: '∃', empty: '∅', isin: '∈', notin: '∉',
+            perp: '⊥', oplus: '⊕', otimes: '⊗', Box: '□',
+            sup: '⊃', sub: '⊂', supe: '⊇', sube: '⊆', cap: '∩', cup: '∪',
+            wedge: '∧', vee: '∨', odot: '⊙', sdot: '⋅', circ: '∘', ell: 'ℓ',
+            hbar: 'ħ', micro: 'µ', pm: '±', oint: '∮', Oscr: '𝒪',
+            rarr: '→', larr: '←', harr: '↔', rArr: '⇒', lArr: '⇐', hArr: '⇔',
+            alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ',
+            eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ',
+            nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ',
+            upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+            Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ',
+            Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+            vartheta: 'ϑ', thetasym: 'ϑ', varphi: 'ϕ',
+            aacute: 'á', Aacute: 'Á', agrave: 'à', Agrave: 'À', acirc: 'â', Acirc: 'Â', auml: 'ä', Auml: 'Ä', atilde: 'ã', Atilde: 'Ã', aring: 'å', Aring: 'Å',
+            eacute: 'é', Eacute: 'É', egrave: 'è', Egrave: 'È', ecirc: 'ê', Ecirc: 'Ê', euml: 'ë', Euml: 'Ë',
+            iacute: 'í', Iacute: 'Í', igrave: 'ì', Igrave: 'Ì', icirc: 'î', Icirc: 'Î', iuml: 'ï', Iuml: 'Ï',
+            oacute: 'ó', Oacute: 'Ó', ograve: 'ò', Ograve: 'Ò', ocirc: 'ô', Ocirc: 'Ô', ouml: 'ö', Ouml: 'Ö', otilde: 'õ', Otilde: 'Õ',
+            uacute: 'ú', Uacute: 'Ú', ugrave: 'ù', Ugrave: 'Ù', ucirc: 'û', Ucirc: 'Û', uuml: 'ü', Uuml: 'Ü',
+            yacute: 'ý', Yacute: 'Ý', yuml: 'ÿ',
+            ccedil: 'ç', Ccedil: 'Ç', ntilde: 'ñ', Ntilde: 'Ñ', nacute: 'ń', Nacute: 'Ń',
+            scaron: 'š', Scaron: 'Š', ccaron: 'č', Ccaron: 'Č', rcaron: 'ř', Rcaron: 'Ř', zcaron: 'ž', Zcaron: 'Ž',
+            oslash: 'ø', Oslash: 'Ø', aelig: 'æ', AElig: 'Æ', szlig: 'ß',
+            check: '✔', cross: '✘'
+        };
+        return text
+            .replace(/&([a-zA-Z]+);/g, (match, name) => named[name] !== undefined ? named[name] : match)
+            .replace(/&#(\d+);/g, (match, num) => {
+                try { return String.fromCodePoint(Number(num)); } catch(e) { return match; }
+            })
+            .replace(/&#x([0-9a-fA-F]+);/g, (match, hex) => {
+                try { return String.fromCodePoint(parseInt(hex, 16)); } catch(e) { return match; }
+            });
+}
+
+
 /**
  * HTML to Markdown Converter for TEP-HUB Site
  * Converts the built static HTML site into a clean markdown document
@@ -26,10 +74,18 @@ class HTMLToMarkdownConverter {
         
         // Remove comments
         html = html.replace(/<!--[\s\S]*?-->/g, '');
+
+        // Convert \begin{equation}...\end{equation} to $$...$$ preserving \label
+        html = html.replace(/<div[^>]*class=["'][^"']*equation[^"']*["'][^>]*>\s*\\begin\{equation\}([\s\S]*?)\\end\{equation\}\s*<\/div>/gi, (m, inner) => `\n\n$$\n${inner.trim()}\n$$\n\n`);
+        html = html.replace(/\\begin\{equation\}([\s\S]*?)\\end\{equation\}/gi, (m, inner) => `\n\n$$\n${inner.trim()}\n$$\n\n`);
         
-        // Preserve MathJax expressions before processing
+        // Preserve MathJax and LaTeX math expressions before processing
         const mathExpressions = [];
         html = html.replace(/<span[^>]*class=["'][^"']*MathJax[^"']*["'][^>]*>.*?<\/span>/gi, (match) => {
+            mathExpressions.push(match);
+            return `__MATH_EXPRESSION_${mathExpressions.length - 1}__`;
+        });
+        html = html.replace(/(?<!\\)\$\$[\s\S]*?\$\$|(?<!\\)\$[^$\n]+?\$/g, (match) => {
             mathExpressions.push(match);
             return `__MATH_EXPRESSION_${mathExpressions.length - 1}__`;
         });
@@ -114,14 +170,17 @@ class HTMLToMarkdownConverter {
         
         html = html.replace(/<(?!\/?[a-zA-Z!])/g, '&lt;');
 
-        // Preserve sub/sup tags before generic stripping
+        // Convert inline citation superscripts to bracketed numeric citations [N]
+        html = html.replace(/<sup[^>]*class=["'][^"']*cite[^"']*["'][^>]*>(.*?)<\/sup>/gi, (_, inner) => `[${inner.trim()}]`);
+
+        // Preserve remaining sub/sup tags before generic stripping
         const subTags = [];
-        html = html.replace(/<sub>(.*?)<\/sub>/gi, (match, inner) => {
+        html = html.replace(/<sub[^>]*>(.*?)<\/sub>/gi, (match, inner) => {
             subTags.push(inner);
             return `__SUB_${subTags.length - 1}__`;
         });
         const supTags = [];
-        html = html.replace(/<sup>(.*?)<\/sup>/gi, (match, inner) => {
+        html = html.replace(/<sup[^>]*>(.*?)<\/sup>/gi, (match, inner) => {
             supTags.push(inner);
             return `__SUP_${supTags.length - 1}__`;
         });
@@ -142,24 +201,43 @@ class HTMLToMarkdownConverter {
             html = html.replace(`__SUP_${index}__`, () => `<sup>${inner}</sup>`);
         });
         
-        // Decode HTML entities
-        html = html.replace(/&amp;/g, '&');
-        // Preserve &lt; and &gt; to avoid introducing raw angle brackets into markdown/math
-        // (raw '<' can be interpreted as HTML and can break LaTeX fragments like "\Xi_{AB} < 10^{-17}")
-        html = html.replace(/&gt;/g, '>');
-        html = html.replace(/&quot;/g, '"');
-        html = html.replace(/&#39;/g, "'");
-        html = html.replace(/&nbsp;/g, ' ');
-        html = html.replace(/&times;/g, '×');
-        html = html.replace(/&minus;/g, '−');
-        html = html.replace(/&plusmn;/g, '±');
-        html = html.replace(/&sup2;/g, '²');
-        html = html.replace(/&sup3;/g, '³');
-        html = html.replace(/&sup1;/g, '¹');
-        html = html.replace(/&deg;/g, '°');
-        html = html.replace(/&lambda;/g, 'λ');
-        html = html.replace(/&mu;/g, 'μ');
-        html = html.replace(/&sigma;/g, 'σ');
+        // Decode HTML entities (preserving &lt; to avoid introducing raw angle brackets into markdown/math)
+        const namedEntities = {
+            amp: '&', gt: '>', quot: '"', apos: "'",
+            nbsp: ' ', thinsp: ' ', ensp: ' ', emsp: ' ',
+            mdash: '—', ndash: '–', minus: '−', plusmn: '±', times: '×',
+            ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’',
+            sect: '§', deg: '°', middot: '·', hellip: '…',
+            approx: '≈', prop: '∝', gsim: '≳', lsim: '≲', ge: '≥', le: '≤',
+            ne: '≠', equiv: '≡', sim: '∼', infin: '∞', radic: '√', oplus: '⊕',
+            sup1: '¹', sup2: '²', sup3: '³',
+            Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Epsilon: 'Ε', Zeta: 'Ζ',
+            Eta: 'Η', Theta: 'Θ', Iota: 'Ι', Kappa: 'Κ', Lambda: 'Λ', Mu: 'Μ',
+            Nu: 'Ν', Xi: 'Ξ', Omicron: 'Ο', Pi: 'Π', Rho: 'Ρ', Sigma: 'Σ',
+            Tau: 'Τ', Upsilon: 'Υ', Phi: 'Φ', Chi: 'Χ', Psi: 'Ψ', Omega: 'Ω',
+            alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ',
+            eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ',
+            nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigma: 'σ',
+            tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+            Aacute: 'Á', aacute: 'á', Agrave: 'À', agrave: 'à', Auml: 'Ä', auml: 'ä',
+            Eacute: 'É', eacute: 'é', Egrave: 'È', egrave: 'è', Euml: 'Ë', euml: 'ë',
+            Iacute: 'Í', iacute: 'í', Iuml: 'Ï', iuml: 'ï',
+            Ntilde: 'Ñ', ntilde: 'ñ',
+            Oacute: 'Ó', oacute: 'ó', Ograve: 'Ò', ograve: 'ò', Ouml: 'Ö', ouml: 'ö',
+            Uacute: 'Ú', uacute: 'ú', Uuml: 'Ü', uuml: 'ü', ccedil: 'ç', Ccedil: 'Ç'
+        };
+        html = html
+            .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+            .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+            .replace(/&([A-Za-z][A-Za-z0-9]*);/g, (m, name) => (name in namedEntities ? namedEntities[name] : m));
+
+        // Escape bare | inside inline math within markdown table rows so GFM columns never split
+        html = html.split('\n').map((line) => {
+            if (/^\s*\|.*\|\s*$/.test(line)) {
+                return line.replace(/(?<!\\)\$([^$\n]+?)\$/g, (m, inner) => '$' + inner.replace(/(?<!\\)\|/g, '\\vert ') + '$');
+            }
+            return line;
+        }).join('\n');
 
         // Remove leading indentation on every line (prevents accidental markdown code blocks)
         let inFence = false;
@@ -191,10 +269,11 @@ class HTMLToMarkdownConverter {
         if (!rowMatches) return '';
         
         rowMatches.forEach((row, index) => {
-            const cells = row.match(/<t[dh][^>]*>(.*?)<\/t[dh]>/gis);
+            const cells = row.match(/<t[hd][^>]*>(.*?)<\/t[dh]>/gis);
             if (cells) {
                 const cellTexts = cells.map(cell => 
-                    cell.replace(/<[^>]+>/g, '').trim()
+                    cell.replace(/<sup[^>]*class=["']cite["'][^>]*>([\s\S]*?)<\/sup>/gi, '[$1]')
+                        .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|')
                 );
                 rows.push(cellTexts);
             }
@@ -297,7 +376,7 @@ class HTMLToMarkdownConverter {
             const mainContent = this.extractMainContent(html);
             
             // Convert to markdown
-            const markdownContent = this.htmlToMarkdown(mainContent);
+            const markdownContent = decodeEntities(this.htmlToMarkdown(mainContent));
             
             // Build the complete markdown document
             const markdown = this.buildMarkdownDocument(metadata, markdownContent);
